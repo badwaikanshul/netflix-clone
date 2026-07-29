@@ -1,0 +1,77 @@
+<div class="landing-container">
+    <div class="bg"></div>
+    <mat-toolbar class="topbar" color="transport">
+        <div class="logo">
+            <mat-icon class="logo-icon">movie</mat-icon>
+
+            <span class="logo-text">NetflixClone</span>
+        </div>
+        <span class="spacer"></span>
+        <button mat-flat-button class="signin-btn" (click)="login()">Sign in</button>
+    </mat-toolbar>
+
+    <section class="hero">
+        <h1 class="hero-title">
+            Unlimited movies, TV<br class="br-md"> shows and more
+        </h1>
+        <p class="hero-caption">
+            Ready to watch ? enter your email to get started.
+        </p>
+        <form [formGroup]="landingForm" class="cta" (ngSubmit)="getStarted()" novalidate>
+            <mat-form-field appearance="outline" class="amail-field">
+                <mat-label>Email address</mat-label>
+                <input matInput placeholder="Ex. abc@email.com" formControlName="email">
+                <mat-icon matPrefix>email</mat-icon>
+                <mat-error *ngIf="landingForm.get('email')?.hasError('required')">Email is required</mat-error>
+                <mat-error *ngIf="landingForm.get('email')?.hasError('email')">Please enter a valid email
+                    address</mat-error>
+            </mat-form-field>
+            <br>
+            <button mat-flat-button class="cta-btn" type="submit" [disabled]="!landingForm.valid">
+                Get started
+                <mat-icon>arrow_forward</mat-icon>
+            </button>
+        </form>
+    </section>
+</div>
+<section class="reasons-wrap">
+    <h2 class="row-title">More reasons to join</h2>
+    <div class="reason-grid">
+        <mat-card class="reason-card" *ngFor="let r of reasons">
+            <mat-card-header>
+              <div mat-card-avatar class="example-header-image"></div>
+              <mat-card-title>{{r.title}}</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>{{r.text}}</p>
+            </mat-card-content>
+           <mat-icon>{{r.icon}}</mat-icon>
+          </mat-card>
+          
+    </div>
+</section>
+<section class="faq">
+    <h2 class="faq-title">Frequently asked questions</h2>
+    <mat-accordion class="faq-accordion" multi>
+        <mat-expansion-panel *ngFor="let f of faqs" class="faq-item" [hideToggle]="true" #panel="matExpansionPanel">
+            <mat-expansion-panel-header>
+                <mat-panel-title> {{f.questions}}</mat-panel-title>
+                <mat-icon class="toggle-icon" *ngIf="!panel.expanded">add</mat-icon>
+                <mat-icon class="toggle-icon" *ngIf="panel.expanded">close</mat-icon>
+            </mat-expansion-panel-header>
+            <div class=" answer">
+                    {{f.answer}}
+            </div>
+        </mat-expansion-panel>
+    </mat-accordion>
+</section>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <span> {{year}} Screen.All rights reserved.   </span>
+    </div>
+    <nav class="footer-links">
+        <a href="#">Help    </a>
+        <a href="#">Privacy   </a>
+        <a href="#">Term   </a>
+    </nav>
+</footer>
